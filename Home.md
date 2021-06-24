@@ -60,15 +60,15 @@ export const initGeppetto = () => {
 
 This is about using the LayoutManager + FlexLayout + Redux.
 
-## FlexLayout
+1. Add `@metacell/geppetto-meta-client` as package dependency
+2. Define a componentMap (see `src/app/componentMapp.js`) and add the components that you want to display in the tabs
+3. Define a default layout (see `src/app/layout.js`)
+4. Create the Redux store by using the `createStore` function in `@metacell/geppetto-meta-client/common`  (see `src/redux/store.js`) and pass the componentMap and layout
+5. Add the Layout component to your App (see `src/app/showcase.js`)
 
+## Notes
 
-Layout structure
+The root node of the layout must have id "root"
 
-* The root node must have id "root"
-
-
-Import/Export Session
-
-* Only supported for Class Component that implement the `WidgetComponent` interface
+Import/Export Session: Only supported for Class Component that implement the `WidgetComponent` interface
 
