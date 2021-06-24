@@ -5,6 +5,9 @@
 Example
 
 ```javascript
+import { MuiThemeProvider, createMuiTheme } from '@material-ui/core/styles';
+...
+
 let theme = createMuiTheme({
   palette: {
     type: 'dark',
