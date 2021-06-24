@@ -53,7 +53,9 @@ export const initGeppetto = () => {
 }
 ```
 
-# Integration of geppetto-client (LayoutManager + FlexLayout + Redux)
+# Integration of geppetto-client
+
+This is about using the LayoutManager + FlexLayout + Redux.
 
 ## FlexLayout
 
