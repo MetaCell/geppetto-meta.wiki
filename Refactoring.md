@@ -1,4 +1,4 @@
-Remove geppetto-client dependency from geppetto-core
+### Geppetto-Core Refactoring
 
 * [ ] GEPPETTO.Manager dependency to Model must be removed, `resolveImportValue`, `fetchVariables`, `resolveImportType`
 * [ ] GEPPETTO.CommandController, purpose is logging so we can remove it without breaking anything
@@ -7,6 +7,8 @@ Remove geppetto-client dependency from geppetto-core
 * [ ] GEPPETTO.MessageSocket use in `ProjectNode`
 * [ ] GEPPETTO.SceneController, it's used but it was already removed!
 
+
+### General
 
 Proposal: Removal of Project functionality?
 
