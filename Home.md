@@ -66,7 +66,7 @@ This is about using the LayoutManager + FlexLayout + Redux.
 4. Create the Redux store by using the `createStore` function in `@metacell/geppetto-meta-client/common`  (see `src/redux/store.js`) and pass the componentMap and layout
 5. Add the Layout component to your App (see `src/app/showcase.js`)
 
-## Notes
+## FlexLayout - LayoutManager
 
 The root node of the layout must have id "root"
 
