@@ -43,3 +43,43 @@ Geppetto libraries dependencies are defined as peer dependencies. It is needed t
   - -> dispatch redux actions
   - Import and use the EventManager
 - GEPPETTO.on, GEPPETTO.off
+
+### New usage of the spinner
+Geppetto does not trigger automatic spinners anymore.
+The legacy way to call a spinner is: 
+
+`GEPPETTO.trigger(GEPPETTO.Events.Show_spinner, "Spinner message")`
+
+And the spinner could be removed with 
+
+`GEPPETTO.trigger(GEPPETTO.Events.Hide_spinner);`
+
+The legacy approach is flawed as it does not support parallel events: the first Hide_spinner action coming hides it for all.
+
+With the EventManager:
+
+```
+import EventManager from "@metacell/geppetto-meta-client/common/EventManager";
+import * as GeppettoActions from '@metacell/geppetto-meta-client/common/actions';
+EventManager.showSpinner("Creating instances", GeppettoActions.INSTANCES_CREATED)
+```
+
+The spinner will be hidden after the INSTANCES_CREATED is received.
+
+A better solution is to do everything inside a redux middleware and use dispatch/next:
+
+```
+import * as GeppettoActions from '@metacell/geppetto-meta-client/common/actions';
+
+export const myMiddleware = ({ getState, dispatch }) => next => action => {
+
+  switch(action.type) {
+    case MY_ASYNC_ACTION:
+       next(GeppettoActions.waitData(`Loading model...`, action.type));
+       myAsyncCall().then(data => {
+         ...
+         next(action); // This will hide the spinner
+     })
+  }
+}
+```
