@@ -39,5 +39,7 @@ Geppetto libraries dependencies are defined as peer dependencies. It is needed t
 
 ### Deprecated apis
 - GEPPETTO variable. The GEPPETTO variable should not be used anymore to reference managers and apis.
-- GEPPETTO.trigger -> A better solution is to dispatch redux actions instead
+- GEPPETTO.trigger
+  - -> dispatch redux actions
+  - Import and use the EventManager
 - GEPPETTO.on, GEPPETTO.off
