@@ -66,7 +66,7 @@ EventManager.showSpinner("Creating instances", GeppettoActions.INSTANCES_CREATED
 
 The spinner will be hidden after the INSTANCES_CREATED is received.
 
-A better solution is to do everything inside a redux middleware and use dispatch/next:
+A better solution in a new setting is to do everything inside a redux middleware and use dispatch/next:
 
 ```
 import * as GeppettoActions from '@metacell/geppetto-meta-client/common/actions';
