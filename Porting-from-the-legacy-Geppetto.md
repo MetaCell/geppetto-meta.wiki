@@ -10,7 +10,9 @@ Geppetto-Meta introduces several backwards uncompatible changes from the legacy 
 
 # Porting the frontend
 ## Project structure
-There is no need anymore to follow the rigid structure of the geppetto-application. Now Geppetto is a proper library on npm: depending on the needs, any Javascript/Typescript project configuration is 
+There is no need anymore to follow the rigid structure of the geppetto-application. Now Geppetto is a proper library on npm: depending on the needs, any Javascript/Typescript project configuration can be used now (for instance, [create-react-app](https://create-react-app.dev/docs/getting-started/)).
+
+A good strategy can also be to start by copying one of the projects under /examples.
 
 ## Dependencies
 geppetto-meta js libraries are now compiled and available on npm.
