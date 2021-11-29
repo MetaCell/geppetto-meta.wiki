@@ -130,23 +130,6 @@ So we can:
 Note that we are not guaranteed to access `x.t1` from Javascript until 
 `Instances.getInstance('x.t1')` is invoked: sub instances are created on demand.
 
-#### Capabilities
-The client will inject *Capabilities* to an instance depending on their type. 
-A capability will confer to the Javascript object an API to interact with the 
-specifics of its type. Thus we have type-specific methods as in OOP languages.
-
-So, for instance, if a Model Interpreter in the backend defined a custom Type including a State Variable, upon instantiation in the frontend, this would become a JavaScript object with an injected StateVariableCapability containing methods specific for state variables, e.g. getUnit(), getInitialValue(), etc.
-
-This has the advantage of giving developers the ability to build UI components that can interact with the Geppetto Model in an object-oriented way, and allow all the user operations to be fully scriptable, reproducible and testable (e.g. a UI button designed to plot a state variable would call `Plot.plotData(myStateVariable.getTimeSeries()`). The same principles apply when a custom Type defining a cell morphology (Values like Sphere and Cylinder are available to this end in the Geppetto Model Abstraction) is sent to the frontend and passed to the 3D Canvas component using its API for display.
-
-#### Instances and UI Components: behaviours
-Some UI component are initialized from instances and use their knowledge of the types and the
-capabilities to initialize the visualization or other behaviours.
-
-* **ControlPanel**: loads by default all Instances of type VisualType
-* **Canvas**: shows Instances of type VisualType on the 3D Canvas
-
-[comment]: <> (TO be completed)
 
 
 ## Working on the backend
@@ -157,7 +140,7 @@ for us by EMF to create the models.
 
 ### Creating a cell
 
-Let's say we want to create a simple type that represents a biological
+Let's say we want to create a type that represents a biological
 cell. What would we need to do?
 
 ``` {.sourceCode .java}
@@ -170,8 +153,8 @@ myLibrary.setId("myLibrary");
 myLibrary.getTypes().add(cellType);
 ```
 
-TWth these three snes we are creating a new
-simple type in Geppetto. A simple type only has a name, what will be
+With these three lines we are creating a new
+simple type in Geppetto. A simple type has a name, what will be
 displayed in the UI, and an id which is what will be used every time we
 want to access the type. We have then added our brand new type to a
 brand new library we created. If we were to feed this model to Geppetto,
@@ -219,12 +202,8 @@ created. What would we see if we were to feed this type to the frontend?
 
 ![image](images/model/sphere.png)
 
-That looks good! However you might be wondering, "Why are we seeing
-anything on screen at all? We just created a cellType; nobody
-instantiated anything. You said this was going to be like any other
-programming language!" Which is all correct: you need to instantiate a
-type if you want it to come into existence, and that is what we did.
-We just haven't shown you yet. Here is how you do it:
+In order to use and visualize the cell you need to instantiate you 
+need to add a new variable of that type to the model:
 
 ``` {.sourceCode .java}
 Variable myCell = VariablesFactory.eINSTANCE.createVariable();
