@@ -1,9 +1,9 @@
 The Geppetto Model abstraction is used as a base to define structured data
 in Geppetto, typed related objects that can be displayed and specified as needed by 
-the application. The Geppetto model may sound complex in the beginning; it's 
+the application. The Geppetto model may sound complex in the beginning; it's
 complexity comes from its ability to describe experimental bases which 
 allow to describe computational neuroscience experiments, with typed variables which 
-can be fetched, instantiatied to describe a given state of the simulation 
+can be fetched, instantiated to describe a given state of the simulation 
 and its visual aspects. 
 On the other hand, most of the applications can use directly Simple Instances,
 a more plain way to specify data. 
@@ -49,7 +49,7 @@ We have no limits on the models we can define, still having a fully typed model
 system.
 
 #### The Geppetto Model is fully serializable
-The Geppetto Model can be serialized and is shared and synched between the backend and
+The Geppetto Model can be serialized and is shared and synced between the backend and
 the frontend of the application.
 
 #### The Geppetto Model is typed
@@ -72,7 +72,7 @@ understand from the Geppetto Meta-Model are **Type**, **Variable** and **Value**
 and they will be familiar to pretty much every developer.
 A Geppetto model defines variables, which at some point will be instantiated;
 each variable has a value and a
-type. With the use of composite types we can define complex data structures.
+type. With the use of composite types, we can define complex data structures.
 
 #### Type
 A ***Type***
@@ -101,8 +101,8 @@ much one or more corresponding values defined.
 
 ### Model at runtime
 
-The Geppetto model is created on the backend usually from a EMF specification file (xmi).
-Domain specific Geppetto types and values are created dynamically at runtime from possibly any file format provided a **Model Interpreter** is available for that format.
+The Geppetto model is created on the backend usually from an EMF specification file (xmi).
+Domain-specific Geppetto types and values are created dynamically at runtime from possibly any file format provided a **Model Interpreter** is available for that format.
 
 Upon receiving a Geppetto Model from the backend, when loading a given Geppetto Project, the frontend will instantiate it.
 
@@ -114,10 +114,10 @@ Variables are defined with a type and a default value. When the Geppetto model
 is loaded on the frontend its top-level variables are instantiated (the model is only instantiated in the client).
 Every instance knows its value and variable, each variable knows its type(s).
 A type in turn may contain multiple variables (as is the case of CompositeType) 
-that can be instantiated. The instantiation of inner variables is done on demand
+that can be instantiated. The instantiation of inner variables is done on-demand
 at runtime when needed.
 
-For example, let's start from a model having a top level variable x of type T. The 
+For example, let's start from a model having a top-level variable x of type T. The 
 type T is a CompositeType defining the variables t1 and t2.
 When the model is loaded we will have an instance called `x` on our Geppetto runtime.
 So we can:
@@ -135,7 +135,7 @@ Note that we are not guaranteed to access `x.t1` from Javascript until
 ## Working on the backend
 Let's have a look at some
 examples that will show how the model abstraction can be used in
-practice. In these examples we will use the JAVA API that is generated
+practice. In these examples, we will use the JAVA API that is generated
 for us by EMF to create the models.
 
 ### Creating a cell
@@ -153,7 +153,7 @@ myLibrary.setId("myLibrary");
 myLibrary.getTypes().add(cellType);
 ```
 
-With these three lines we are creating a new
+With these three lines, we are creating a new
 simple type in Geppetto. A simple type has a name, what will be
 displayed in the UI, and an id which is what will be used every time we
 want to access the type. We have then added our brand new type to a
@@ -193,7 +193,7 @@ cellType.setVisualType(morphology);
 So what have we done? We have created a variable we called "soma" and we
 have made it of type **VisualType**, reusing what comes from the
 commonLibrary. We have created a Sphere which is one of the VisualValues
-available through the Geppetto Model, we gave it radius 10, and we placed
+available through the Geppetto Model, we gave it a radius of 10, and we placed
 it at the origin of our scene. We have then assigned this sphere as the
 initial value of our variable soma. What we created next is
 "morphology", a CompositeVisualType to which we have added the soma we
@@ -202,7 +202,7 @@ created. What would we see if we were to feed this type to the frontend?
 
 ![image](images/model/sphere.png)
 
-In order to use and visualize the cell you need to instantiate you 
+In order to use and visualize the cell, you need to instantiate you 
 need to add a new variable of that type to the model:
 
 ``` {.sourceCode .java}
@@ -228,7 +228,7 @@ represents the Java object of our Geppetto Model.
 #### Instances
 
 Instances is a global service which allows to extract instances from the model.
-An instance is a wrapper for available with inspection capabilities: from an instance we can start the inspection of everyhting that is below.
+An instance is a wrapper for available with inspection capabilities: from an instance, we can start the inspection of everything that is below.
 
 * `Instances.getInstance(variablePath)`: allows to instantiate a variable if not already instantiated and returns it. After an instance is created it can be accessed from the global scope through its variable name
 * `myInstance.getVariable()`: returns the variable definition for the instance, starting inspection. A typical use is `myInstance.getVariable().getType().getVariables()`, which gives all the available fields for that instance.
@@ -257,7 +257,7 @@ An instance is a wrapper for available with inspection capabilities: from an ins
 
 # Geppetto Meta-model EMF library
 **Why EMF?** 
-The Eclipse Modelling Framework is an industry grade technology which
+The Eclipse Modelling Framework is an industry-grade technology which
 has been around for more than 15 years and is currently used in thousands
 of professional software and tools. Ecore allows the developer to
 specify all the entities (called EClass) and relationships that exist in
@@ -265,10 +265,10 @@ a given meta-model allowing the developer to define all the constraints
 (e.g. containment, hierarchy, boundary conditions, etc.) that exist in
 the model in a declarative way. EMF adds the ability to generate, from
 the model definition, the code to use the model in a multitude of
-languages, making pretty much every line of model-related code bug free.
-EMF supports XMI, a dialect of XML, as default serialization standard,
+languages, making pretty much every line of model-related code bug-free.
+EMF supports XMI, a dialect of XML, as the default serialization standard,
 making it easy to serialize and deserialize models in a robust way,
-performing a validation against the schema through every step of the
+performing validation against the schema through every step of the
 process. Geppetto also takes advantage of EMF-JSON, an extension that makes
 it possible to serialize the models to JSON as well.
 ## Model
@@ -278,7 +278,7 @@ abstractions.
 
 ![image](images/model/model.png)
 
-GeppettoModel is the EClass that represents the top level node of a
+GeppettoModel is the EClass that represents the top-level node of a
 Geppetto Model. Node is an abstract EClass, extended by many entities,
 which gives the ability to associate an id, a name and a set of Tags to
 every entity. The Geppetto Library is simply a container for types. In a
@@ -293,13 +293,13 @@ Geppetto Meta-model.
 
 An abstract type, simply called Type, is defined and is extended by
 every existing type. Every Type can have zero or many superTypes
-(multiple hierarchy that is), an optional VisualType (which specifies
-how that type can visualised in the 3D environment) and an optional
+(multiple hierarchies that is), an optional VisualType (which specifies
+how that type can be visualised in the 3D environment) and an optional
 DomainModel (to specify what domain is declaring that particular type).
 
 The Geppetto Meta-model defines a set of types to represent dynamic
 systems. These types can be used by every developer that wishes to extend
-Geppetto to add support for a particular modeling specification.
+Geppetto to add support for a particular modelling specification.
 
 StateVariableType and
 ParameterType define, respectively, a state variable and a parameter of a
@@ -307,7 +307,7 @@ system. Dynamics describes the dynamics of the system specifying a
 Function and a PhysicalQuantity as initalCondition. A Function is
 defined as an Expression and a list of Arguments.
 
-An ArrayType defines a type that when instantiated will result in multiple instances of the type of the array to be created. After instantiation each element of the array can be accessed through an index. The type of the Array can be any Geppetto Type. A
+An ArrayType defines a type that when instantiated will result in multiple instances of the type of the array to be created. After instantiation, each element of the array can be accessed through an index. The type of the Array can be any Geppetto Type. A
 VisualType is an abstract EClass that defines a particular kind of type
 that can be visualised in the 3D environment. A VisualType only allows
 for a VisualValue to be associated to it (e.g. a Cylinder, a Sphere, an
